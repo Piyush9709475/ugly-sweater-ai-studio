@@ -2,6 +2,12 @@
 
 A browser-based companion for planning Nano Banana prompts, organizing Photoshop artwork, and composing an ugly holiday sweater card.
 
+## Author
+
+[Piyush Kumar on GitHub](https://github.com/Piyush9709475)
+
+![Piyush Kumar — profile preview](author-profile-public.png)
+
 ## What it does
 
 - Builds prompts for a sweater and a separate holiday-card background.
@@ -22,7 +28,7 @@ python -m http.server 4173
 
 Open `http://127.0.0.1:4173`.
 
-The public repository includes the source code, prompt text files, and walkthrough video. Standalone image assets are intentionally excluded. Add your own images in the `assets` folder or upload them in the studio; without local assets, built-in gallery examples and default previews will be unavailable.
+The public repository includes the source code, prompt text files, walkthrough video, and author profile preview. Standalone project sample images are intentionally excluded. Add your own images in the `assets` folder or upload them in the studio; without local assets, built-in gallery examples and default previews will be unavailable.
 
 ## Contest reminder
 
