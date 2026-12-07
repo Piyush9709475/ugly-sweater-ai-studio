@@ -1,0 +1,5 @@
+Nano Banana prompt for Adobe Photoshop
+
+Design a deliberately over-the-top ugly holiday sweater: clashing retro Christmas colors, oversized knit motifs, goofy festive details, and convincing knitted wool texture. Use the uploaded portrait as the identity reference for the person wearing the sweater. Preserve their recognizable face and natural appearance. Show the full sweater clearly, centered and front-facing, with the person integrated naturally into the design. Make the result original, polished, festive, humorous, and suitable for a holiday card. Create the image in Photoshop with Nano Banana.
+
+Photoshop handoff: Open this prompt in Nano Banana in Photoshop and add your portrait as a reference image.

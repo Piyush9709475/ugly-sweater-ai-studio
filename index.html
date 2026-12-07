@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Plan your Nano Banana artwork and compose a holiday card from your Photoshop files." />
+    <title>The AI Christmas Disaster | Ugly Sweater AI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Ugly Sweater AI Studio home">
+          <div class="brand-mark">✳</div>
+          <div><strong>Ugly Sweater</strong><span>AI Studio</span></div>
+        </a>
+        <p class="sidebar-label">YOUR WORKFLOW</p>
+        <nav class="steps" aria-label="Project steps">
+          <button class="step active" data-panel="promptPanel"><span>01</span><div><strong>Plan artwork</strong><small>Theme &amp; Nano Banana prompt</small></div></button>
+          <button class="step" data-panel="filesPanel"><span>02</span><div><strong>Add Photoshop files</strong><small>Portrait &amp; finished artwork</small></div></button>
+          <button class="step" data-panel="cardPanel"><span>03</span><div><strong>Compose card</strong><small>Message &amp; layout</small></div></button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <p><strong>Made for your workflow</strong><br />Create all artwork in Photoshop with Nano Banana. This studio helps with prompts and card layout.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="local-dot"></span> Images stay local · no API connection
+          <button class="walkthrough-link" id="watchWalkthroughButton" type="button">▶ Watch video walkthrough</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div><p class="eyebrow">WORLD'S UGLIEST SWEATER / HOLIDAY CARD</p><h1>The AI Christmas Disaster</h1></div>
+          <div class="top-actions">
+            <button class="button secondary" id="openProjectButton">Open project</button>
+            <input id="projectFileInput" type="file" accept=".json,application/json" hidden />
+            <button class="button secondary" id="saveProjectButton">Save project</button>
+            <button class="button primary" id="exportButton">Download card <span>↓</span></button>
+          </div>
+        </header>
+
+        <section class="editor">
+          <aside class="controls-panel">
+            <section class="panel-view active" id="promptPanel">
+              <div class="panel-heading"><div><p>STEP 01 / PLAN</p><h2>Artwork prompt</h2></div></div>
+              <p class="panel-intro">Create prompts for both required artworks. Use each prompt with Nano Banana in Photoshop.</p>
+              <div class="control-section">
+                <label for="artworkType">Prompt for</label>
+                <select class="text-input" id="artworkType">
+                  <option value="sweater">Ugly sweater with my photo</option>
+                  <option value="background">Holiday card background</option>
+                </select>
+              </div>
+              <div class="control-section">
+                <label for="themeSelect" id="themeLabel">Sweater theme</label>
+                <select class="text-input" id="themeSelect">
+                  <option value="disaster" selected>The AI Christmas Disaster</option>
+                  <option value="retro">Retro holiday chaos</option>
+                  <option value="candy">Candy-cane maximalist</option>
+                  <option value="woodland">Festive forest creature</option>
+                  <option value="space">Intergalactic Christmas</option>
+                  <option value="custom">My own idea</option>
+                </select>
+                <p class="field-help">Choose a preset or “My own idea,” then describe your custom design in Extra details.</p>
+              </div>
+              <div class="control-section">
+                <label for="themeNotes">Extra details <span class="optional">OPTIONAL</span></label>
+                <textarea class="text-input notes-input" id="themeNotes" placeholder="Add colors, motifs, placement, mood, materials, and anything to include or avoid..."></textarea>
+              </div>
+              <div class="control-section" id="featuredPersonSection">
+                <label for="featuredPerson">Favorite actor or actress cameo <span class="optional">OPTIONAL</span></label>
+                <input class="text-input" id="featuredPerson" type="text" maxlength="100" placeholder="Name (only if you have permission)" />
+                <label class="permission-check" for="likenessPermission">
+                  <input type="checkbox" id="likenessPermission" />
+                  <span>I have permission to use this person's likeness.</span>
+                </label>
+                <p class="field-help">Contest entries must be original and solely owned. A celebrity likeness may still make an entry ineligible, even with permission. For a safer option, describe an original fictional character in Extra details.</p>
+                <p class="person-status" id="personStatus" aria-live="polite"></p>
+              </div>
+              <div class="prompt-card">
+                <div class="prompt-card-head"><span class="sparkle">✦</span><strong>Nano Banana prompt</strong></div>
+                <p id="promptText" aria-live="polite"></p>
+                <div class="prompt-actions">
+                  <button class="button prompt-button" id="copyPromptButton">Copy prompt</button>
+                  <button class="button prompt-download" id="downloadPromptButton">Save .txt</button>
+                </div>
+                <button class="button prompt-pack-button" id="downloadPromptPackButton">Download 20-prompt pack</button>
+              </div>
+              <p class="fine-print">The prompt pack covers every theme. Run each prompt separately in Photoshop with Nano Banana; this studio does not generate image files or connect to Photoshop.</p>
+              <a class="photoshop-link" href="https://photoshop.adobe.com/" target="_blank" rel="noopener noreferrer">Open Photoshop on the web <span aria-hidden="true">↗</span></a>
+            </section>
+
+            <section class="panel-view" id="filesPanel">
+              <div class="panel-heading"><div><p>STEP 02 / PHOTOSHOP</p><h2>Your files</h2></div></div>
+              <p class="panel-intro">Upload your portrait for reference and the finished sweater artwork you created in Photoshop.</p>
+              <div class="control-section">
+                <label for="portraitUpload">Your portrait <span class="optional">FOR REFERENCE</span></label>
+                <label class="upload-zone" for="portraitUpload">
+                  <input type="file" id="portraitUpload" accept="image/png,image/jpeg,image/webp" />
+                  <span class="upload-icon">＋</span><span><strong id="portraitFileName">Choose your photo</strong><small>Add this as a reference in Photoshop</small></span>
+                </label>
+                <div class="file-preview portrait-preview" id="portraitPreview"><span>Portrait preview</span></div>
+              </div>
+              <div class="control-section">
+                <label for="artworkUpload">Sweater with your avatar</label>
+                <label class="upload-zone" for="artworkUpload">
+                  <input type="file" id="artworkUpload" accept="image/png,image/jpeg,image/webp" />
+                  <span class="upload-icon artwork-icon">↑</span><span><strong id="artworkFileName">Upload finished sweater</strong><small>Export your Nano Banana artwork from Photoshop</small></span>
+                </label>
+                <div class="file-preview artwork-preview" id="artworkPreview"><span>Your Photoshop artwork appears here</span></div>
+              </div>
+              <div class="control-section">
+                <label for="backgroundUpload">Holiday card background</label>
+                <label class="upload-zone" for="backgroundUpload">
+                  <input type="file" id="backgroundUpload" accept="image/png,image/jpeg,image/webp" />
+                  <span class="upload-icon background-icon">↑</span><span><strong id="backgroundFileName">Upload card background</strong><small>Exported from Photoshop with Nano Banana</small></span>
+                </label>
+                <div class="file-preview background-preview" id="backgroundAssetPreview"><span>Your Photoshop background appears here</span></div>
+              </div>
+              <div class="handoff-guide">
+                <strong>Photoshop handoff</strong>
+                <ol>
+                  <li>Open your portrait in Photoshop and use Nano Banana in Generative Fill to create the sweater design with your likeness.</li>
+                  <li>Use the background prompt with Nano Banana in Generative Fill to create a separate card background.</li>
+                  <li>Export both finished images from Photoshop and upload them here.</li>
+                </ol>
+                <a class="photoshop-link" href="https://photoshop.adobe.com/" target="_blank" rel="noopener noreferrer">Open Photoshop on the web <span aria-hidden="true">↗</span></a>
+              </div>
+              <p class="fine-print">This app does not generate or modify images. Both artwork uploads should be your original Nano Banana creations made in Adobe Photoshop.</p>
+            </section>
+
+            <section class="panel-view" id="cardPanel">
+              <div class="panel-heading"><div><p>STEP 03 / COMPOSE</p><h2>Card details</h2></div></div>
+              <p class="panel-intro">Arrange your two Photoshop artworks into a card and add your own greeting.</p>
+              <div class="control-section">
+                <label for="cardTitleInput">Greeting</label>
+                <input class="text-input" id="cardTitleInput" type="text" value="MERRY CHRISTMAS" maxlength="32" />
+              </div>
+              <div class="control-section">
+                <label for="cardMessageInput">Personal message</label>
+                <textarea class="text-input notes-input message-input" id="cardMessageInput" maxlength="120">Merry Christmas! Warning: My Sweater Is More Powerful Than Santa's Magic!</textarea>
+              </div>
+              <p class="fine-print">The card background comes from your Photoshop artwork. Add or replace it in step 02; this editor only arranges your images and text.</p>
+              <div class="control-section">
+                <label for="artworkScale">Artwork size <span id="scaleLabel" class="scale-value">100%</span></label>
+                <input id="artworkScale" class="range-input" type="range" min="65" max="120" value="100" />
+              </div>
+            </section>
+          </aside>
+
+          <div class="canvas-area">
+            <div class="canvas-toolbar"><span class="canvas-status"><span class="local-dot"></span> CARD PREVIEW <span id="backgroundStatus" class="preview-note">· ADD BACKGROUND IMAGE</span></span><div class="canvas-tools"><button class="canvas-tool" id="examplesButton">View examples</button><button class="canvas-tool" id="resetLayoutButton">Reset layout</button></div></div>
+            <div class="card-wrap" id="cardWrap">
+              <article class="card-preview" id="cardPreview">
+                <div class="background-placeholder" id="backgroundPlaceholder">
+                  <span class="placeholder-icon">↑</span>
+                  <strong>Your Photoshop card background</strong>
+                  <small>Upload the holiday background you created with Nano Banana in Photoshop</small>
+                </div>
+                <img id="backgroundImage" class="card-background-image" alt="Holiday card background image" hidden />
+                <div class="card-content">
+                  <div class="title-plaque">                  <h2 id="previewTitle">MERRY CHRISTMAS</h2></div>
+                <div class="artwork-well" id="artworkWell">
+                  <div class="artwork-placeholder" id="artworkPlaceholder">
+                    <span class="placeholder-icon">↑</span>
+                    <strong>Your sweater with your avatar</strong>
+                    <small>Upload the finished Photoshop artwork</small>
+                  </div>
+                  <img id="artworkImage" alt="Uploaded Photoshop sweater artwork" hidden />
+                </div>
+                  <div class="message-plaque">
+                    <p id="previewMessage">Merry Christmas! Warning: My Sweater Is More Powerful Than Santa's Magic!</p>
+                    <span class="card-signoff">HAPPY HOLIDAYS</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="canvas-caption">Preview only · Artwork must be created in Photoshop using Nano Banana</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="examplesDialog" class="examples-dialog">
+      <div class="examples-heading">
+        <div><p>SHARED PROJECT IMAGES</p><h2>Sweater &amp; card examples</h2></div>
+        <button class="dialog-close" id="closeExamplesButton" aria-label="Close examples">×</button>
+      </div>
+      <p class="examples-note">The celebration photo is loaded as the current card background; replace it in step 02 if needed. All gallery images are references only. External samples may contain third-party branding or characters; do not submit them or copy those protected elements. Create your own original contest artwork in Photoshop with Nano Banana during the contest period.</p>
+      <div class="examples-grid">
+        <figure><img src="assets/sweater-example-1.png" alt="Example ugly sweater with a knitted portrait and festive details" loading="lazy" /><figcaption>Portrait cameo &amp; festive knit</figcaption></figure>
+        <figure><img src="assets/sweater-example-2.png" alt="Example colorful ugly sweater with a portrait, tree, and reindeer" loading="lazy" /><figcaption>Tree, reindeer &amp; lights</figcaption></figure>
+        <figure><img src="assets/sweater-example-3.png" alt="Example blue holiday sweater with a portrait medallion" loading="lazy" /><figcaption>Cosmic holiday motifs</figcaption></figure>
+        <figure><img src="assets/attached-holiday-sweater.png" alt="Uploaded red, blue, and green holiday sweater with portrait and reindeer" loading="lazy" /><figcaption>Added holiday portrait sweater</figcaption></figure>
+        <figure><img src="assets/external-google-holiday-references.png" alt="External Google-branded holiday sweater examples, reference only" loading="lazy" /><figcaption>External Google sweater examples — reference only</figcaption></figure>
+        <figure><img src="assets/external-knit-mascot-holiday-scene.png" alt="External knitted mascot beside a Christmas tree and gifts, reference only" loading="lazy" /><figcaption>Knitted mascot holiday scene — external reference only</figcaption></figure>
+        <figure><img src="assets/premium-card-background.png" alt="Shared festive community celebration photo used as the current card background" loading="lazy" /><figcaption>Current premium card background</figcaption></figure>
+        <figure><img src="assets/attached-living-room.png" alt="Cozy holiday living room with fireplace, stockings, gifts, and Christmas tree" loading="lazy" /><figcaption>Added cozy living-room background</figcaption></figure>
+      </div>
+    </dialog>
+    <dialog id="walkthroughDialog" class="walkthrough-dialog">
+      <div class="examples-heading">
+        <div><p>2-MINUTE GUIDED TOUR</p><h2>How to create your holiday card</h2></div>
+        <button class="dialog-close" id="closeWalkthroughButton" aria-label="Close walkthrough">×</button>
+      </div>
+      <p class="examples-note">Follow the cursor and narration through prompts, Photoshop artwork, uploads, card layout, and export.</p>
+      <video id="walkthroughVideo" controls preload="metadata" playsinline poster="assets/attached-living-room.png">
+        <source src="Ugly-Sweater-Studio-Walkthrough.mp4" type="video/mp4" />
+        Your browser does not support MP4 video.
+      </video>
+      <p class="fine-print">The video explains the workflow; it is not a recording of an actual Photoshop session. Replace sample previews with your own original contest-period artwork.</p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js?v=2"></script>
+  </body>
+</html>
